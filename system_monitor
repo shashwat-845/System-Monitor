@@ -1,0 +1,17 @@
+#!/bin/bash
+
+THRESHOLD=70
+
+while true
+do
+    CPU=$(top -bn1 | grep "Cpu(s)" | awk '{print int($2)}')
+
+    echo "CPU Usage: $CPU%"
+
+    if [ "$CPU" -gt "$THRESHOLD" ]; then
+        echo "⚠ ALERT: High CPU Usage Detected!"
+        printf '\a'
+    fi
+
+    sleep 5
+done
